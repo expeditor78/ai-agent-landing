@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Setup — Настройка AI-агентов для вашего бизнеса</title>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           Базовые переменные и сброс стилей
+           ============================================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #22223a;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b80;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --gradient-2: linear-gradient(135deg, #6c5ce7 0%, #00cec9 100%);
+            --border: rgba(108, 92, 231, 0.15);
+            --border-hover: rgba(108, 92, 231, 0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 40px rgba(108, 92, 231, 0.15);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: clip;
+            width: 100%;
+        }
+        }
+
+        /* ============================================
+           Навигация
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: var(--transition);
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.7rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo i {
+            -webkit-text-fill-color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent) var(--gradient-1) !important;
+            color: #fff !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Бургер-меню для мобильных */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           Hero секция
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        /* Фоновые декоративные элементы */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -30%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, rgba(0, 206, 201, 0.05) 0%, transparent 70%);
+            animation: pulse-glow 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Сетка-паттерн */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid var(--border);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            margin-bottom: 2rem;
+            animation: fade-in-down 0.8s ease-out;
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            animation: fade-in-down 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fade-in-down 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fade-in-down 0.8s ease-out 0.3s both;
+        }
+
+        /* ============================================
+           Кнопки
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--accent) var(--gradient-1);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: rgba(108, 92, 231, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           Общие стили секций
+           ============================================ */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           Анимации при скролле
+           ============================================ */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .animate-on-scroll-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll-right {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .animate-on-scroll-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @keyframes fade-in-down {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           Секция «О услугах»
+           ============================================ */
+        .services {
+            background: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--gradient-1);
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           Секция «Преимущества»
+           ============================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--accent-light);
+        }
+
+        .feature-item h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           Секция «Тарифы»
+           ============================================ */
+        .pricing {
+            background: var(--bg-secondary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.03);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Популярный';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-1);
+            color: #fff;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+
+        .pricing-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .pricing-features li i {
+            color: var(--accent-light);
+            font-size: 0.8rem;
+        }
+
+        .pricing-features li.disabled {
+            color: var(--text-muted);
+        }
+
+        .pricing-features li.disabled i {
+            color: var(--text-muted);
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ============================================
+           Секция «FAQ»
+           ============================================ */
+        .faq-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: var(--border-hover);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-question i {
+            color: var(--accent-light);
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           Секция «Контакты»
+           ============================================ */
+        .contact {
+            background: var(--bg-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-method:hover {
+            color: var(--accent-light);
+        }
+
+        .contact-method i {
+            width: 40px;
+            height: 40px;
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-light);
+            flex-shrink: 0;
+        }
+
+        /* Форма обратной связи */
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--bg-primary);
+        }
+
+        .form-submit {
+            width: 100%;
+            justify-content: center;
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           Footer
+           ============================================ */
+        .footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            overflow-x: hidden;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* ============================================
+           Мобильная адаптация
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                border-left: 1px solid var(--border);
+                display: none;
+                z-index: 1001;
+                transform: translateX(100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+                opacity: 0;
+            }
+
+            .nav-links.open {
+                display: flex;
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid,
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid,
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 1.5rem 1rem;
+            }
+
+            .footer-links {
+                gap: 1rem;
+            }
+        }
+
+        /* ============================================
+           Оверлей для мобильного меню
+           ============================================ */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================
+           Скролл-бар
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+
+        /* ============================================
+           Печать
+           ============================================ */
+        @media print {
+            .navbar, .hero-bg, .hero-grid, .burger {
+                display: none;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         Навигация
+         ========================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-robot"></i>
+                AI Setup
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#pricing">Тарифы</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="nav-cta">Связаться</a></li>
+            </ul>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Оверлей для мобильного меню -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- ==========================================
+         Hero секция
+         ========================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                Запуск AI-агента за 48 часов
+            </div>
+            <h1>
+                Настраиваем <span class="gradient-text">AI-агентов</span>,
+                которые работают на ваш бизнес
+            </h1>
+            <p class="hero-subtitle">
+                От чат-ботов до автономных систем — проектируем, настраиваем и внедряем
+                интеллектуальных агентов, которые автоматизируют рутину и увеличивают прибыль.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Обсудить проект
+                </a>
+                <a href="#services" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Узнать больше
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Секция «О услугах»
+         ========================================== -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <i class="fas fa-cogs"></i>
+                    Наши услуги
+                </div>
+                <h2 class="section-title">Что включает настройка AI-агентов</h2>
+                <p class="section-desc">
+                    Полный цикл — от анализа задач до запуска и поддержки
+                </p>
+            </div>
+            <div class="services-grid">
+                <!-- Карточка 1: Аудит и стратегия -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Аудит и стратегия</h3>
+                    <p>Анализируем ваши бизнес-процессы, находим точки роста и разрабатываем стратегию внедрения AI-агентов для максимального ROI.</p>
+                </div>
+                <!-- Карточка 2: Проектирование -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Проектирование архитектуры</h3>
+                    <p>Создаём архитектуру агента: цепочки промптов, интеграции с API, базы знаний, память и логику принятия решений.</p>
+                </div>
+                <!-- Карточка 3: Разработка -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Разработка и настройка</h3>
+                    <p>Собираем и настраиваем AI-агента на выбранном стеке: LangChain, AutoGen, CrewAI, OpenAI Assistants или кастомное решение.</p>
+                </div>
+                <!-- Карточка 4: Интеграция -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Интеграция с системами</h3>
+                    <p>Подключаем агента к CRM, мессенджерам, базам данных, почте и другим инструментам вашего рабочего окружения.</p>
+                </div>
+                <!-- Карточка 5: Тестирование -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>Тестирование и отладка</h3>
+                    <p>Проводим тщательное тестирование: проверяем точность ответов, граничные случаи, безопасность и производительность.</p>
+                </div>
+                <!-- Карточка 6: Поддержка -->
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Поддержка и развитие</h3>
+                    <p>Обеспечиваем мониторинг, обновление промптов, расширение функционала и обучение агента на новых данных.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Секция «Преимущества»
+         ========================================== -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <i class="fas fa-star"></i>
+                    Преимущества
+                </div>
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <p class="section-desc">
+                    Опыт, технологии и индивидуальный подход к каждому проекту
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item animate-on-scroll-left">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <h4>Быстрый запуск</h4>
+                        <p>Первый рабочий прототип за 48 часов. Полноценный агент — от 1 до 3 недель.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate-on-scroll-right">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <div>
+                        <h4>Экспертиза в LLM</h4>
+                        <p>Глубокое знание GPT-4, Claude, Llama, Mistral и фреймворков для создания агентов.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate-on-scroll-left">
+                    <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                    <div>
+                        <h4>Безопасность данных</h4>
+                        <p>Шифрование, изоляция данных, соответствие GDPR и корпоративным стандартам.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate-on-scroll-right">
+                    <div class="feature-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <div>
+                        <h4>Гибкие интеграции</h4>
+                        <p>Подключаем к любым системам: Telegram, Slack, Notion, Google Workspace, 1С и др.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate-on-scroll-left">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <h4>Измеримый результат</h4>
+                        <p>Настраиваем аналитику и метрики, чтобы вы видели реальный эффект от AI-агента.</p>
+                    </div>
+                </div>
+                <div class="feature-item animate-on-scroll-right">
+                    <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                    <div>
+                        <h4>Индивидуальный подход</h4>
+                        <p>Каждый агент создаётся под ваши задачи — без шаблонов и компромиссов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Секция «Тарифы»
+         ========================================== -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <i class="fas fa-tags"></i>
+                    Тарифы
+                </div>
+                <h2 class="section-title">Прозрачные цены</h2>
+                <p class="section-desc">
+                    Выберите подходящий пакет или закажите индивидуальное решение
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Тариф: Стартовый -->
+                <div class="pricing-card animate-on-scroll">
+                    <div class="pricing-name">Стартовый</div>
+                    <div class="pricing-price">49 000 <span>₽</span></div>
+                    <div class="pricing-desc">Для небольших задач и знакомства с AI</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Простой чат-бот (1 платформа)</li>
+                        <li><i class="fas fa-check"></i> Базовый промпт-инжиниринг</li>
+                        <li><i class="fas fa-check"></i> Интеграция с 1 сервисом</li>
+                        <li><i class="fas fa-check"></i> Документация</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Мультиагентная система</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Выделенная поддержка</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Заказать</a>
+                </div>
+                <!-- Тариф: Бизнес (популярный) -->
+                <div class="pricing-card featured animate-on-scroll">
+                    <div class="pricing-name">Бизнес</div>
+                    <div class="pricing-price">149 000 <span>₽</span></div>
+                    <div class="pricing-desc">Оптимальный выбор для бизнеса</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Продвинутый AI-агент</li>
+                        <li><i class="fas fa-check"></i> Промпт-инжиниринг + RAG</li>
+                        <li><i class="fas fa-check"></i> Интеграция с 3 сервисами</li>
+                        <li><i class="fas fa-check"></i> База знаний компании</li>
+                        <li><i class="fas fa-check"></i> Мультиагентная система</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Выделенная поддержка</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Заказать</a>
+                </div>
+                <!-- Тариф: Корпоративный -->
+                <div class="pricing-card animate-on-scroll">
+                    <div class="pricing-name">Корпоративный</div>
+                    <div class="pricing-price">399 000 <span>₽</span></div>
+                    <div class="pricing-desc">Полное решение для масштабных задач</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Сложная мультиагентная система</li>
+                        <li><i class="fas fa-check"></i> Кастомные модели + fine-tuning</li>
+                        <li><i class="fas fa-check"></i> Неограниченные интеграции</li>
+                        <li><i class="fas fa-check"></i> Полная база знаний</li>
+                        <li><i class="fas fa-check"></i> Мультиагентная система</li>
+                        <li><i class="fas fa-check"></i> Выделенная поддержка 24/7</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Обсудить</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Секция «FAQ»
+         ========================================== -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <i class="fas fa-question-circle"></i>
+                    FAQ
+                </div>
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-desc">
+                    Ответы на популярные вопросы о настройке AI-агентов
+                </p>
+            </div>
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question">
+                        Сколько времени занимает настройка AI-агента?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Простого чат-бота можно запустить за 2–5 дней. Сложная мультиагентная система с интеграциями и базой знаний — от 2 до 6 недель. Точные сроки зависят от объёма задач и количества интеграций.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question">
+                        Какие платформы и модели вы поддерживаете?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Работаем с GPT-4, Claude, Llama, Mistral, Gemini и другими моделями. Интегрируем через Telegram, Slack, WhatsApp, виджеты на сайт, API. Используем фреймворки LangChain, AutoGen, CrewAI, OpenAI Assistants.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question">
+                        Нужны ли мои данные для обучения агента?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Это зависит от задачи. Для базовых агентов достаточно хорошо написанных промптов. Для специализированных задач можем использовать ваши документы через RAG (поиск по базе знаний) или fine-tuning модели. Все данные обрабатываются конфиденциально.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question">
+                        Предоставляете ли вы поддержку после запуска?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Да! Все тарифы включают 1 месяц базовой поддержки. Корпоративный тариф включает выделенную поддержку 24/7. Также предлагаем ежемесячные планы сопровождения с мониторингом, обновлением промптов и расширением функционала.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question">
+                        Можно ли масштабировать агента в будущем?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Конечно! Мы проектируем архитектуру с учётом масштабирования. Вы можете добавлять новые интеграции, расширять базу знаний, подключать дополнительные модели или увеличивать количество агентов в системе по мере роста бизнеса.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Секция «Контакты»
+         ========================================== -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <i class="fas fa-envelope"></i>
+                    Контакты
+                </div>
+                <h2 class="section-title">Обсудим ваш проект?</h2>
+                <p class="section-desc">
+                    Оставьте заявку, и мы свяжемся с вами в течение 24 часов
+                </p>
+            </div>
+            <div class="contact-grid">
+                <!-- Контактная информация -->
+                <div class="contact-info animate-on-scroll-left">
+                    <h3>Свяжитесь с нами</h3>
+                    <p>Мы всегда рады обсудить вашу задачу. Выберите удобный способ связи или заполните форму справа.</p>
+                    <div class="contact-methods">
+                        <a href="mailto:hello@aisetup.ru" class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@aisetup.ru</span>
+                        </a>
+                        <a href="tel:+79001234567" class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>+7 (900) 123-45-67</span>
+                        </a>
+                        <a href="#" class="contact-method">
+                            <i class="fab fa-telegram"></i>
+                            <span>@ai_setup_pro</span>
+                        </a>
+                        <a href="#" class="contact-method">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Форма обратной связи (визуальная, без бэкенда) -->
+                <form class="contact-form animate-on-scroll-right" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="ivan@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Интересующая услуга</label>
+                        <select id="service">
+                            <option value="">Выберите услугу</option>
+                            <option value="audit">Аудит и стратегия</option>
+                            <option value="chatbot">Чат-бот</option>
+                            <option value="agent">AI-агент</option>
+                            <option value="multi">Мультиагентная система</option>
+                            <option value="support">Поддержка</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Расскажите о задаче</label>
+                        <textarea id="message" placeholder="Опишите вашу задачу или задайте вопрос..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Footer
+         ========================================== -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#services">Услуги</a>
+            <a href="#features">Преимущества</a>
+            <a href="#pricing">Тарифы</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <p>© 2025 AI Setup. Все права защищены. Настройка AI-агентов для вашего бизнеса.</p>
+    </footer>
+
+    <!-- ==========================================
+         JavaScript
+         ========================================== -->
+    <script>
+        /* ============================================
+           Плавные анимации при скролле (Intersection Observer)
+           ============================================ */
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Отключаем наблюдение после появления (одноразовая анимация)
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми элементами с классами анимации
+        document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ============================================
+           Навигация: эффект при скролле
+           ============================================ */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        /* ============================================
+           Мобильное меню (бургер)
+           ============================================ */
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function toggleMenu() {
+            const isOpen = navLinks.classList.contains('open');
+            if (isOpen) {
+                // Закрываем: сначала начинаем анимацию
+                navLinks.style.opacity = '0';
+                navLinks.style.transform = 'translateX(100%)';
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    navLinks.classList.remove('open');
+                    burger.classList.remove('active');
+                    menuOverlay.classList.remove('open');
+                    navLinks.style.opacity = '';
+                    navLinks.style.transform = '';
+                }, 300);
+            } else {
+                // Открываем: сначала display, потом анимация
+                navLinks.classList.add('open');
+                burger.classList.add('active');
+                menuOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        navLinks.style.opacity = '1';
+                        navLinks.style.transform = 'translateX(0)';
+                    });
+                });
+            }
+        }
+
+        function closeMenu() {
+            if (navLinks.classList.contains('open')) {
+                toggleMenu();
+            }
+        }
+
+        burger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+
+        // Закрываем меню при клике на ссылку
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        /* ============================================
+           FAQ: аккордеон
+           ============================================ */
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                const isActive = item.classList.contains('active');
+
+                // Закрываем все открытые элементы
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                    faq.querySelector('.faq-answer').style.maxHeight = '0';
+                });
+
+                // Открываем текущий, если он был закрыт
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        /* ============================================
+           Плавный скролл для якорных ссылок
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        /* ============================================
+           Задержка анимации для карточек (stagger effect)
+           ============================================ */
+        document.querySelectorAll('.services-grid .service-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        document.querySelectorAll('.pricing-grid .pricing-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        document.querySelectorAll('.faq-container .faq-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.08}s`;
+        });
+    
+        /* ============================================
+           Защита формы от XSS (sanitize input)
+           ============================================ */
+        function sanitizeInput(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#x27;')
+                .replace(/\//g, '&#x2F;')
+                .replace(/javascript:/gi, '')
+                .replace(/on\w+\s*=/gi, '');
+        }
+
+        /* ============================================
+           Обработка формы с XSS-защитой
+           ============================================ */
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = sanitizeInput(document.getElementById('name').value);
+                const email = sanitizeInput(document.getElementById('email').value);
+                const service = sanitizeInput(document.getElementById('service').value);
+                const message = sanitizeInput(document.getElementById('message').value);
+                // Выводим в консоль (без бэкенда)
+                console.log('=== Новая заявка (sanitized) ===');
+                console.log('Имя:', name);
+                console.log('Email:', email);
+                console.log('Услуга:', service);
+                console.log('Сообщение:', message);
+                // Показываем уведомление
+                const btn = this.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Заявка отправлена!';
+                btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    contactForm.reset();
+                }, 3000);
+            });
+        }
+
+</script>
+
+</body>
+</html>
